@@ -55,7 +55,7 @@ b { font-weight: 600; }
 <section>
   <h2>Skills</h2>
   <ul>
-    <li><b>Languages:</b> Java, Python, SQL, JavaScript (React)</li>
+    <li><b>Languages:</b> Java, Python, SQL, TypeScript, JavaScript (React)</li>
     <li><b>Backend:</b> Spring Boot, FastAPI, Django, REST APIs, Server-Sent Events (SSE), JPA/Hibernate, Liquibase, Quartz</li>
     <li><b>Data integration:</b> Meltano, Singer SDK, dbt, Fivetran, Airbyte, Kafka, change data capture (CDC), ELT pipelines, Apache Superset</li>
     <li><b>Databases and warehouses:</b> PostgreSQL, MySQL, Microsoft SQL Server, ClickHouse, Redis, Qdrant, Snowflake, BigQuery, Amazon Redshift, Amazon Athena</li>
@@ -76,6 +76,8 @@ b { font-weight: 600; }
     <li>Added data warehouses as first-class destinations and state stores, starting with Microsoft SQL Server: JDBC configuration, SSH tunnels, a dbt adapter, and an open-source state backend with distributed locking and 21 unit tests. Fixed a shared-connection bottleneck that slowed SQL Server loads.</li>
     <li>Added ClickHouse as a supported data store, with SSH tunnels, upserts by default and a race-free state-backend lock. Merged 11 pull requests into the open-source loader, including retries with backoff, TLS verification and a fix that stopped keyless tables collapsing to a single row.</li>
     <li>Created 4 open-source extractors on the Meltano Singer SDK: Rakuten Advertising, Microsoft Power BI (16 streams), Zendesk and SurveyMonkey. Each ships in Meltano Cloud with OAuth, API-token or private-app authentication and integration tests.</li>
+    <li>Built a Microsoft Dynamics 365 Business Central connector for a banking customer in 3 days: an Entra ID OAuth app with one-click "Connect with Microsoft" sign-in, covered by integration tests across 7 destinations.</li>
+    <li>Built most of the new React and TypeScript web app: workspace shell, pipelines table, multi-step ingestion flow, plugin, warehouse and settings pages, and an account switcher, with Playwright browser tests.</li>
     <li>Showed each failed run's AI diagnosis and next steps in the app and in alert emails, with parallel, cached context preparation and a fix for a 200K-token context overflow.</li>
     <li>Built MCP tools that let customers' AI agents search the Meltano knowledge base, added pipeline types to the create and list pipeline tools, and co-built the open-source knowledge base behind them.</li>
     <li>Moved an enterprise data platform's ingestion onto Meltano Cloud and retired Airbyte as its default: connector setup, OAuth connect, schema discovery, sync logs, retries and destination management, in Spring Boot and React.</li>
