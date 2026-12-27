@@ -512,7 +512,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; padding: 1px 5px; bord
               <li>Least-privilege Kubernetes access (RBAC) for the workloads that run customer code</li>
               <li>Signed run tokens, rolled out in stages: every service trusted the new tokens before any were issued</li>
               <li>Repository tokens scoped to a single workspace, and injection-safe shell commands</li>
-              <li>AI agent tools that refuse to accept secrets instead of storing them</li>
+              <li>Secret masking in application logs, and AI agent tools that refuse to accept secrets instead of storing them</li>
               <li>A security review of Terraform and live cloud setup across GCP and AWS: IAM, network isolation, secrets, CI/CD and audit logging, ranked by severity into a fix plan</li>
               <li>A 30-day production log audit to check that a risky feature could be switched off without affecting any customer</li>
             </ul>
