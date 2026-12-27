@@ -61,7 +61,7 @@ b { font-weight: 600; }
     <li><b>Databases and warehouses:</b> PostgreSQL, MySQL, Microsoft SQL Server, ClickHouse, MongoDB, Elasticsearch, Redis, Qdrant, Snowflake, BigQuery, Amazon Redshift, Amazon Athena</li>
     <li><b>AI:</b> retrieval-augmented generation (RAG), LLM applications, LangChain4j, LangChain, LangGraph, Claude, OpenAI, Gemini, Model Context Protocol (MCP), vector search, reranking, AI agents, Claude Code, OpenAI Codex</li>
     <li><b>Cloud and DevOps:</b> AWS (ECS, EKS, Fargate, S3), Google Cloud (GKE), Microsoft Azure, Kubernetes, Helm, Terraform, Docker, GitHub Actions, Jenkins, CloudFormation</li>
-    <li><b>Security:</b> Kubernetes RBAC and least privilege, multi-tenant isolation, OAuth2, Auth0, signed tokens, secrets management, encrypted customer API keys (BYOK), Terraform and cloud security review, audit-log analysis</li>
+    <li><b>Security:</b> incident response, Kubernetes RBAC and least privilege, multi-tenant isolation, OAuth2, Auth0, signed tokens, secrets management, encrypted customer API keys (BYOK), Terraform and cloud security review, audit-log analysis</li>
     <li><b>Observability:</b> Grafana, Loki, Thanos, Datadog</li>
     <li><b>Testing:</b> JUnit, Testcontainers, pytest, integration test suites</li>
   </ul>
@@ -74,8 +74,9 @@ b { font-weight: 600; }
   <p class="when">Mar 2026 – Present | Bengaluru, India</p>
   <ul>
     <li>Built self-healing data pipelines: a monitoring agent watches every pipeline, diagnoses each failure with Claude, writes the fix and opens a pull request for an engineer to review and merge. Cut the time to fix a failed pipeline from days to under an hour. With the connectors below, this work helped win enterprise accounts worth over $200K a year.</li>
-    <li>Hardened the multi-tenant Kubernetes platform that runs customer pipelines: least-privilege RBAC, repository tokens scoped to one workspace, injection-safe shell commands, secret masking in application logs, and signed run tokens rolled out in stages, with every service trusting them before any were issued.</li>
-    <li>Ran a security review of Terraform and live cloud setup across GCP and AWS (IAM, network isolation, secrets, CI/CD, audit logging) and ranked the findings into a fix plan.</li>
+    <li>Helped lead security incident response on a multi-tenant Kubernetes platform: traced activity across audit, identity and database logs, removed excess permissions in production without stopping customer pipelines, and wrote the hardening plan.</li>
+    <li>Hardened how customer pipelines run: least-privilege RBAC, repository tokens scoped to one workspace, injection-safe shell commands, secret masking in logs, and signed run tokens rolled out in stages.</li>
+    <li>Ran a security review of Terraform and live cloud setup across GCP and AWS (IAM, network isolation, secrets, CI/CD, audit logging).</li>
     <li>Added data warehouses as first-class destinations and state stores, starting with Microsoft SQL Server: JDBC configuration, SSH tunnels, a dbt adapter, and an open-source state backend with distributed locking and 21 unit tests. Fixed a shared-connection bottleneck that slowed SQL Server loads.</li>
     <li>Added ClickHouse as a supported data store, with SSH tunnels and upserts by default, and closed a double-acquisition race in its state-backend lock. Merged 11 pull requests into the open-source loader, including retries with backoff, TLS verification and a fix that stopped keyless tables collapsing to a single row.</li>
     <li>Created 4 open-source extractors on the Meltano Singer SDK: Rakuten Advertising, Microsoft Power BI (16 streams), Zendesk and SurveyMonkey. Each ships in Meltano Cloud with OAuth, API-token or private-app authentication and integration tests.</li>
