@@ -49,7 +49,7 @@ b { font-weight: 600; }
 
 <section>
   <h2>Summary</h2>
-  <p>Senior backend engineer with 8+ years building data platforms, data integrations and production AI in Java, Spring Boot and Python. At Meltano, built self-healing data pipelines that cut the time to fix a failed pipeline from days to under an hour, and created 6 open-source connectors and state backends; this work helped win enterprise accounts worth over $200K a year. At 5X, was the top contributor to the core platform and built its retrieval-augmented generation (RAG) analytics service, on a platform serving 50+ enterprise clients. At Blinkit, worked across the warehouse, transit and dark-store systems behind 10-minute delivery, at 20 warehouses and about 600 dark stores.</p>
+  <p>Senior backend engineer with 8+ years building data platforms, data integrations and production AI in Java, Spring Boot and Python. At Meltano, built self-healing data pipelines that cut the time to fix a failed pipeline from days to under an hour, and created 6 open-source connectors and state backends; this work helped win enterprise accounts worth over $200K a year. At 5X, was the top contributor to the core platform and built its retrieval-augmented generation (RAG) analytics service, on a platform serving 50+ enterprise clients. At Blinkit, led a pod of 4 engineers that built live tracking of stock in transit across 20 warehouses and about 600 dark stores, for 10-minute delivery.</p>
 </section>
 
 <section>
@@ -58,7 +58,7 @@ b { font-weight: 600; }
     <li><b>Languages:</b> Java, Python, SQL, TypeScript, JavaScript (React)</li>
     <li><b>Backend:</b> Spring Boot, FastAPI, Django, REST APIs, Server-Sent Events (SSE), JPA/Hibernate, Liquibase, Quartz</li>
     <li><b>Data integration:</b> Meltano, Singer SDK, dbt, Fivetran, Airbyte, Kafka, change data capture (CDC), ELT pipelines, Apache Superset</li>
-    <li><b>Databases and warehouses:</b> PostgreSQL, MySQL, Microsoft SQL Server, ClickHouse, Redis, Qdrant, Snowflake, BigQuery, Amazon Redshift, Amazon Athena</li>
+    <li><b>Databases and warehouses:</b> PostgreSQL, MySQL, Microsoft SQL Server, ClickHouse, MongoDB, Elasticsearch, Redis, Qdrant, Snowflake, BigQuery, Amazon Redshift, Amazon Athena</li>
     <li><b>AI:</b> retrieval-augmented generation (RAG), LLM applications, LangChain4j, LangChain, LangGraph, Claude, OpenAI, Gemini, Model Context Protocol (MCP), vector search, reranking, AI agents, Claude Code, OpenAI Codex</li>
     <li><b>Cloud and DevOps:</b> AWS (ECS, EKS, Fargate, S3), Google Cloud (GKE), Microsoft Azure, Kubernetes, Helm, Terraform, Docker, GitHub Actions, Jenkins, CloudFormation</li>
     <li><b>Observability and security:</b> Grafana, Loki, Thanos, Datadog, OAuth2, Auth0, role-based access control (RBAC), multi-tenancy, encrypted customer API keys (BYOK)</li>
@@ -74,14 +74,14 @@ b { font-weight: 600; }
   <ul>
     <li>Built self-healing data pipelines: a monitoring agent watches every pipeline, diagnoses each failure with Claude, writes the fix and opens a pull request for an engineer to review and merge. Cut the time to fix a failed pipeline from days to under an hour. With the connectors below, this work helped win enterprise accounts worth over $200K a year.</li>
     <li>Added data warehouses as first-class destinations and state stores, starting with Microsoft SQL Server: JDBC configuration, SSH tunnels, a dbt adapter, and an open-source state backend with distributed locking and 21 unit tests. Fixed a shared-connection bottleneck that slowed SQL Server loads.</li>
-    <li>Added ClickHouse as a supported data store, with SSH tunnels, upserts by default and a race-free state-backend lock. Merged 11 pull requests into the open-source loader, including retries with backoff, TLS verification and a fix that stopped keyless tables collapsing to a single row.</li>
+    <li>Added ClickHouse as a supported data store, with SSH tunnels and upserts by default, and closed a double-acquisition race in its state-backend lock. Merged 11 pull requests into the open-source loader, including retries with backoff, TLS verification and a fix that stopped keyless tables collapsing to a single row.</li>
     <li>Created 4 open-source extractors on the Meltano Singer SDK: Rakuten Advertising, Microsoft Power BI (16 streams), Zendesk and SurveyMonkey. Each ships in Meltano Cloud with OAuth, API-token or private-app authentication and integration tests.</li>
     <li>Built a Microsoft Dynamics 365 Business Central connector for a banking customer in 3 days: an Entra ID OAuth app with one-click "Connect with Microsoft" sign-in, covered by integration tests across 7 destinations.</li>
     <li>Built most of the new React and TypeScript web app: workspace shell, pipelines table, multi-step ingestion flow, plugin, warehouse and settings pages, and an account switcher, with Playwright browser tests.</li>
     <li>Showed each failed run's AI diagnosis and next steps in the app and in alert emails, with parallel, cached context preparation and a fix for a 200K-token context overflow.</li>
     <li>Built MCP tools that let customers' AI agents search the Meltano knowledge base, added pipeline types to the create and list pipeline tools, and co-built the open-source knowledge base behind them.</li>
     <li>Moved an enterprise data platform's ingestion onto Meltano Cloud and retired Airbyte as its default: connector setup, OAuth connect, schema discovery, sync logs, retries and destination management, in Spring Boot and React.</li>
-    <li>Owned critical pipeline incidents (CDC correctness, schema integrity, cloud capacity). Helped move production onto Google Kubernetes Engine (GKE), ended container-registry rate-limit outages, set up cross-cloud log replication so customer teams can see their pipeline logs, and added per-workspace Datadog log forwarding with PII redaction.</li>
+    <li>Owned critical pipeline incidents (CDC correctness, schema integrity, cloud capacity). Helped move production onto Google Kubernetes Engine (GKE), ended container-registry rate-limit outages, set up cross-cloud log replication so customer teams can see their pipeline logs, and added per-workspace Datadog log forwarding with PII redaction. Used Elasticsearch as a log store.</li>
     <li>Built an AI-assisted engineering practice: custom Claude Code skills, commands, hooks and rules, plus MCP integrations with Linear and GitHub, for bug triage, code review and incident investigation.</li>
   </ul>
 
@@ -92,7 +92,7 @@ b { font-weight: 600; }
     <li>Built and owned the conversational analytics service (RAG), which answers plain-English questions from each client's own warehouse. Built on LangChain4j, Qdrant, 3072-dimension OpenAI embeddings and a Cube semantic layer, with streamed answers (SSE) and LLM intent classification.</li>
     <li>Supported several LLM providers using each client's own API keys, encrypted at rest (BYOK). Added reranking with conversation history, shared team chats with per-user visibility, and RBAC. Cut reranking token use by sending only the most relevant semantic models.</li>
     <li>Built the unified ingestion layer over Fivetran, Airbyte and Matatika: connector lifecycle, schema discovery, sync orchestration and signed webhooks, loading into Snowflake, BigQuery, Redshift and Athena. Fixed and extended the platform's own builds of Airbyte connectors and Apache Superset dashboards.</li>
-    <li>Built usage-metering and billing APIs for add-on compute capacity: utilization, usage trends across providers and Snowflake usage tracking, wired into the admin console.</li>
+    <li>Built usage-metering and billing APIs for add-on compute capacity, with MongoDB as the primary database: utilization, usage trends across providers and Snowflake usage tracking, wired into the admin console.</li>
     <li>Built DAG-based job orchestration with Quartz on Kubernetes and ECS: Redis distributed locking for 15+ scheduled jobs, a jobs regression suite, and zero-downtime deploys through GitHub Actions.</li>
     <li>Helped build the hub-and-spoke platform across GCP, AWS and Azure: client-dedicated Kubernetes data planes in 5+ regions, Terraform, a WireGuard mesh, and Grafana, Thanos, Loki and Alloy observability, including the central logging dashboard.</li>
     <li>Built multi-tenant workspaces with data isolation, OAuth2, RBAC with custom roles and Redis caching. Built internal LLM tooling for automated code review, pre-commit validation and multi-model consensus.</li>
@@ -124,7 +124,7 @@ b { font-weight: 600; }
     <li><b>tap-zendesk</b> (creator): Singer tap for Zendesk Support that honors Retry-After rate limits. <a href="https://github.com/MeltanoLabs/tap-zendesk">github.com/MeltanoLabs/tap-zendesk</a></li>
     <li><b>tap-surveymonkey</b> (creator): Singer tap for SurveyMonkey with recipient streams and pagination. <a href="https://github.com/MeltanoLabs/tap-surveymonkey">github.com/MeltanoLabs/tap-surveymonkey</a></li>
     <li><b>meltano-state-backend-mssql</b> (creator): Meltano state backend for SQL Server with distributed locking. <a href="https://github.com/meltano/meltano-state-backend-mssql">github.com/meltano/meltano-state-backend-mssql</a></li>
-    <li><b>meltano-state-backend-clickhouse</b> (creator): Meltano state backend for ClickHouse with a race-free lock. <a href="https://github.com/meltano/meltano-state-backend-clickhouse">github.com/meltano/meltano-state-backend-clickhouse</a></li>
+    <li><b>meltano-state-backend-clickhouse</b> (creator): Meltano state backend for ClickHouse, with a lock tested under concurrent processes. <a href="https://github.com/meltano/meltano-state-backend-clickhouse">github.com/meltano/meltano-state-backend-clickhouse</a></li>
     <li><b>target-clickhouse</b> (11 merged pull requests): SSH tunnels, insert retries, TLS verification and table-engine fixes. <a href="https://github.com/MeltanoLabs/target-clickhouse">github.com/MeltanoLabs/target-clickhouse</a></li>
     <li><b>utility-powerbi</b> (lead contributor): Power BI dataset refresh for Meltano pipelines, with OAuth and wait, status and history commands. <a href="https://github.com/Matatika/utility-powerbi">github.com/Matatika/utility-powerbi</a></li>
     <li><b>files-melty-ai</b> (co-author): open-source knowledge base that gives AI coding agents accurate Meltano context. <a href="https://github.com/meltano/files-melty-ai">github.com/meltano/files-melty-ai</a></li>
