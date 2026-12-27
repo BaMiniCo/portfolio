@@ -404,7 +404,7 @@ a.chip:hover { text-decoration: underline; }
         <span class="when">Mar 2026 – now</span>
         <div>
           <div class="org-line"><span class="org">Meltano</span><span class="role">Senior Backend Engineer</span></div>
-          <p class="what">Self-healing pipelines, open-source data connectors, data warehouse support such as SQL Server and ClickHouse, and incident response. Helped win enterprise accounts worth over $200K a year.</p>
+          <p class="what">Self-healing pipelines, open-source data connectors, data warehouse support such as SQL Server and ClickHouse, platform security and incident response. Helped win enterprise accounts worth over $200K a year.</p>
         </div>
       </li>
       <li>
@@ -500,6 +500,32 @@ a.chip:hover { text-decoration: underline; }
           <a class="chip ok" href="https://github.com/meltano/meltano-state-backend-mssql"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.6 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SQL Server state backend</a>
           <a class="chip ok" href="https://github.com/MeltanoLabs/target-clickhouse/pulls?q=is%3Apr+author%3Aagupta-meltano+is%3Amerged"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.6 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ClickHouse loader fixes</a>
         </div>
+      </article>
+
+      <article class="case" id="case-security">
+        <header>
+          <p class="case-meta">Meltano · 2026–now · Platform security</p>
+          <h3>Hardening a multi-tenant platform that runs customers’ own code</h3>
+        </header>
+        <dl>
+          <dt>Problem</dt>
+          <dd>A data platform runs each customer’s code and holds the keys to their systems. Each job must get only the access it needs, and security changes can’t stop pipelines that are already running.</dd>
+          <dt>What I did</dt>
+          <dd>
+            <ul>
+              <li>Least-privilege Kubernetes access (RBAC) for the workloads that run customer code</li>
+              <li>Signed run tokens, rolled out in stages: every service trusted the new tokens before any were issued</li>
+              <li>Repository tokens scoped to a single workspace, and injection-safe shell commands</li>
+              <li>AI agent tools that refuse to accept secrets instead of storing them</li>
+              <li>A security review of Terraform and live cloud setup across GCP and AWS: IAM, network isolation, secrets, CI/CD and audit logging, ranked by severity into a fix plan</li>
+              <li>A 30-day production log audit to check that a risky feature could be switched off without affecting any customer</li>
+            </ul>
+          </dd>
+          <dt>Result</dt>
+          <dd>Customer workloads run with narrower permissions and shorter-reaching credentials, and running pipelines kept working when the permissions changed.</dd>
+          <dt>For your team</dt>
+          <dd>Your ERP logins and customer data need the same care: every tool gets only the access it needs, and nothing more.</dd>
+        </dl>
       </article>
 
       <article class="case" id="case-analytics">
@@ -716,7 +742,7 @@ a.chip:hover { text-decoration: underline; }
       <dt>Cloud and ops</dt>
       <dd>AWS, GCP, Azure, Kubernetes, Helm, Terraform, Docker, GitHub Actions, Grafana, Thanos, Loki, Datadog</dd>
       <dt>Security</dt>
-      <dd>OAuth2, Auth0, role-based access control, encrypted customer keys</dd>
+      <dd>Kubernetes RBAC, OAuth2, Auth0, signed tokens, secrets management, encrypted customer keys, Terraform security review</dd>
     </dl>
   </div></div>
 </section>

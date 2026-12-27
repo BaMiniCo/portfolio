@@ -43,13 +43,13 @@ b { font-weight: 600; }
 
 <header>
   <h1>Abhishek Gupta</h1>
-  <p class="headline">Senior Engineer | Production Data and AI Systems, Built End to End for Customers</p>
+  <p class="headline">Senior Engineer | Production Data and AI Systems, with Platform Security</p>
   <p class="contact">Bengaluru, India | <a href="mailto:abhishek9060@gmail.com">abhishek9060@gmail.com</a> | +91-7873953966 | <a href="https://www.linkedin.com/in/abhishek007/">linkedin.com/in/abhishek007</a> | <a href="https://github.com/BaMiniCo">github.com/BaMiniCo</a></p>
 </header>
 
 <section>
   <h2>Summary</h2>
-  <p>Senior backend engineer with 8+ years building data platforms, data integrations and production AI in Java, Spring Boot and Python. At Meltano, built self-healing data pipelines that cut the time to fix a failed pipeline from days to under an hour, and created 6 open-source connectors and state backends; this work helped win enterprise accounts worth over $200K a year. At 5X, was the top contributor to the core platform and built its retrieval-augmented generation (RAG) analytics service, on a platform serving 50+ enterprise clients. At Blinkit, led a pod of 4 engineers that built live tracking of stock in transit across 20 warehouses and about 600 dark stores, for 10-minute delivery.</p>
+  <p>Senior backend engineer with 8+ years building data platforms, data integrations and production AI in Java, Spring Boot and Python. At Meltano, built self-healing data pipelines that cut the time to fix a failed pipeline from days to under an hour, and created 6 open-source connectors and state backends; this work helped win enterprise accounts worth over $200K a year. Also hardens the multi-tenant Kubernetes platform behind them. At 5X, was the top contributor to the core platform and built its retrieval-augmented generation (RAG) analytics service, on a platform serving 50+ enterprise clients. At Blinkit, led a pod of 4 engineers that built live tracking of stock in transit across 20 warehouses and about 600 dark stores, for 10-minute delivery.</p>
 </section>
 
 <section>
@@ -61,7 +61,8 @@ b { font-weight: 600; }
     <li><b>Databases and warehouses:</b> PostgreSQL, MySQL, Microsoft SQL Server, ClickHouse, MongoDB, Elasticsearch, Redis, Qdrant, Snowflake, BigQuery, Amazon Redshift, Amazon Athena</li>
     <li><b>AI:</b> retrieval-augmented generation (RAG), LLM applications, LangChain4j, LangChain, LangGraph, Claude, OpenAI, Gemini, Model Context Protocol (MCP), vector search, reranking, AI agents, Claude Code, OpenAI Codex</li>
     <li><b>Cloud and DevOps:</b> AWS (ECS, EKS, Fargate, S3), Google Cloud (GKE), Microsoft Azure, Kubernetes, Helm, Terraform, Docker, GitHub Actions, Jenkins, CloudFormation</li>
-    <li><b>Observability and security:</b> Grafana, Loki, Thanos, Datadog, OAuth2, Auth0, role-based access control (RBAC), multi-tenancy, encrypted customer API keys (BYOK)</li>
+    <li><b>Security:</b> Kubernetes RBAC and least privilege, multi-tenant isolation, OAuth2, Auth0, signed tokens, secrets management, encrypted customer API keys (BYOK), Terraform and cloud security review, audit-log analysis</li>
+    <li><b>Observability:</b> Grafana, Loki, Thanos, Datadog</li>
     <li><b>Testing:</b> JUnit, Testcontainers, pytest, integration test suites</li>
   </ul>
 </section>
@@ -73,6 +74,8 @@ b { font-weight: 600; }
   <p class="when">Mar 2026 – Present | Bengaluru, India</p>
   <ul>
     <li>Built self-healing data pipelines: a monitoring agent watches every pipeline, diagnoses each failure with Claude, writes the fix and opens a pull request for an engineer to review and merge. Cut the time to fix a failed pipeline from days to under an hour. With the connectors below, this work helped win enterprise accounts worth over $200K a year.</li>
+    <li>Hardened the multi-tenant Kubernetes platform that runs customer pipelines: least-privilege RBAC, repository tokens scoped to one workspace, injection-safe shell commands, and signed run tokens rolled out in stages, with every service trusting them before any were issued.</li>
+    <li>Ran a security review of Terraform and live cloud setup across GCP and AWS (IAM, network isolation, secrets, CI/CD, audit logging) and ranked the findings into a fix plan.</li>
     <li>Added data warehouses as first-class destinations and state stores, starting with Microsoft SQL Server: JDBC configuration, SSH tunnels, a dbt adapter, and an open-source state backend with distributed locking and 21 unit tests. Fixed a shared-connection bottleneck that slowed SQL Server loads.</li>
     <li>Added ClickHouse as a supported data store, with SSH tunnels and upserts by default, and closed a double-acquisition race in its state-backend lock. Merged 11 pull requests into the open-source loader, including retries with backoff, TLS verification and a fix that stopped keyless tables collapsing to a single row.</li>
     <li>Created 4 open-source extractors on the Meltano Singer SDK: Rakuten Advertising, Microsoft Power BI (16 streams), Zendesk and SurveyMonkey. Each ships in Meltano Cloud with OAuth, API-token or private-app authentication and integration tests.</li>
@@ -134,8 +137,8 @@ b { font-weight: 600; }
 <section>
   <h2>Personal Projects</h2>
   <ul>
-    <li><b>Demand machine</b> (Python, Claude): finds companies hiring for repetitive operations work and builds each a working demo from its own public data. The first demo turns a purchase order from email or PDF into an ERP import file matched to the company's catalog. A weekly agent on GitHub Actions proposes new data sources.</li>
-    <li><b>Photo tamper check</b> (Python, computer vision): tells whether a photo was made with AI or edited, combining C2PA metadata, image forensics and two AI detectors, tuned to about 1% false alarms on real photos. Runs on a CPU in 2 to 5 seconds.</li>
+    <li><b>Demand machine</b> (Python, Claude): finds companies hiring for repetitive operations work and builds each a working demo, such as turning a purchase order into an ERP import file.</li>
+    <li><b>Photo tamper check</b> (Python, computer vision): tells whether a photo was AI-made or edited, using C2PA metadata, image forensics and two AI detectors, tuned to about 1% false alarms on real photos.</li>
     <li><b>Algorithmic trading system</b> (Python): personal research system for Indian equities, running daily on a cloud server with data pipelines, stock ranking, pre-registered strategy tests and paper-trading books under fixed risk limits. 400+ automated tests.</li>
     <li><b>Noteify</b> (Python): command-line tool that records meetings, transcribes them locally with faster-whisper and writes structured notes. <a href="https://github.com/BaMiniCo/noteify">github.com/BaMiniCo/noteify</a></li>
   </ul>
@@ -144,7 +147,7 @@ b { font-weight: 600; }
 <section>
   <h2>Certifications</h2>
   <ul>
-    <li><b>Joint AI-Quantum Expert with Amazon Braket</b>, QpiAI India Pvt. Ltd | Oct 2026 | Credential ID 6954b6c5284e1ea22c4a5085. Verify at <a href="https://explorer-dev.qpiai.tech/verify/6954b6c5284e1ea22c4a5085">explorer-dev.qpiai.tech/verify/6954b6c5284e1ea22c4a5085</a></li>
+    <li><b>Joint AI-Quantum Expert with Amazon Braket</b>, QpiAI India Pvt. Ltd | Oct 2026 | Credential ID <a href="https://explorer-dev.qpiai.tech/verify/6954b6c5284e1ea22c4a5085">6954b6c5284e1ea22c4a5085</a></li>
   </ul>
 </section>
 

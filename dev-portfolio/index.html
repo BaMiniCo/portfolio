@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abhishek Gupta — Developer Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Senior backend engineer building data platforms, open-source Singer connectors and AI agents. Built tap-usgs-earthquakes with OpenAI Codex.">
+<meta name="description" content="Senior backend engineer building and securing data platforms, open-source Singer connectors and AI agents. Built tap-usgs-earthquakes with OpenAI Codex.">
 <link rel="canonical" href="https://baminico.github.io/portfolio/dev-portfolio/">
 <!-- Link previews (WhatsApp, LinkedIn, Slack, X) -->
 <meta property="og:type" content="website">
@@ -366,6 +366,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; padding: 1px 5px; bord
     <nav class="nav" aria-label="Sections">
       <a href="#featured">Codex</a>
       <a href="#oss">Open source</a>
+      <a href="#case-security">Security</a>
       <a href="#cases">Engineering</a>
       <a href="#projects">Projects</a>
       <a href="#work">Experience</a>
@@ -382,7 +383,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; padding: 1px 5px; bord
     <div class="hero-copy">
       <p class="eyebrow">Bengaluru, India · Backend engineer since 2018</p>
       <h1>I build data platforms, open-source connectors, and AI agents that ship real fixes.</h1>
-      <p class="lede">I write Java, Spring Boot and Python. At <strong>Meltano</strong> I build open-source Singer connectors and an agent that turns a failed pipeline into a reviewed pull request. At <strong>5X</strong> I built a RAG analytics service and an ingestion layer for a multi-cloud data platform. At <strong>Blinkit</strong> I built the warehouse and transit systems behind 10-minute delivery. I work with coding agents every day and like to show how they hold up on production code.</p>
+      <p class="lede">I write Java, Spring Boot and Python. At <strong>Meltano</strong> I build open-source Singer connectors and an agent that turns a failed pipeline into a reviewed pull request, and I harden the multi-tenant Kubernetes platform they run on. At <strong>5X</strong> I built a RAG analytics service and an ingestion layer for a multi-cloud data platform. At <strong>Blinkit</strong> I built the warehouse and transit systems behind 10-minute delivery. I work with coding agents every day and like to show how they hold up on production code.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/BaMiniCo">GitHub</a>
         <a class="btn btn-ghost" href="#featured">See the Codex build</a>
@@ -497,6 +498,32 @@ code { font-family: var(--font-mono); font-size: 0.875em; padding: 1px 5px; bord
     <p class="section-intro">What I built at work, the technical problem behind it, and what changed.</p>
 
     <div class="cases">
+      <article class="case" id="case-security">
+        <header>
+          <p class="case-meta">Meltano · 2026–now · Platform security</p>
+          <h3>Hardening a multi-tenant platform that runs customers’ own code</h3>
+        </header>
+        <dl>
+          <dt>Problem</dt>
+          <dd>A data platform runs each customer’s code and holds the keys to their systems. Each job must get only the access it needs, and security changes can’t stop pipelines that are already running.</dd>
+          <dt>What I did</dt>
+          <dd>
+            <ul>
+              <li>Least-privilege Kubernetes access (RBAC) for the workloads that run customer code</li>
+              <li>Signed run tokens, rolled out in stages: every service trusted the new tokens before any were issued</li>
+              <li>Repository tokens scoped to a single workspace, and injection-safe shell commands</li>
+              <li>AI agent tools that refuse to accept secrets instead of storing them</li>
+              <li>A security review of Terraform and live cloud setup across GCP and AWS: IAM, network isolation, secrets, CI/CD and audit logging, ranked by severity into a fix plan</li>
+              <li>A 30-day production log audit to check that a risky feature could be switched off without affecting any customer</li>
+            </ul>
+          </dd>
+          <dt>Result</dt>
+          <dd>Customer workloads run with narrower permissions and shorter-reaching credentials, and running pipelines kept working when the permissions changed.</dd>
+          <dt>Stack</dt>
+          <dd>Kubernetes RBAC, Helm, Terraform, GCP, AWS, Auth0, Java, Spring Boot</dd>
+        </dl>
+      </article>
+
       <article class="case" id="case-ai-ops">
         <header>
           <p class="case-meta">Meltano · 2026–now · Applied AI</p>
@@ -694,7 +721,7 @@ code { font-family: var(--font-mono); font-size: 0.875em; padding: 1px 5px; bord
         <span class="when">Mar 2026 – now</span>
         <div>
           <div class="org-line"><span class="org">Meltano</span><span class="role">Senior Backend Engineer</span></div>
-          <p class="what">Self-healing pipelines, open-source data connectors, SQL Server and ClickHouse support, platform infrastructure and incident response.</p>
+          <p class="what">Self-healing pipelines, open-source data connectors, SQL Server and ClickHouse support, platform infrastructure, platform security and incident response.</p>
         </div>
       </li>
       <li>
@@ -738,6 +765,8 @@ code { font-family: var(--font-mono); font-size: 0.875em; padding: 1px 5px; bord
       <dd>AI agents, RAG, LangChain, LangGraph, LangChain4j, Cube, Claude, Claude Code, OpenAI Codex, GPT-4, Gemini, MCP</dd>
       <dt>Cloud and ops</dt>
       <dd>AWS, GCP, Azure, Kubernetes, Helm, Terraform, Docker, GitHub Actions, Grafana, Thanos, Loki, Datadog</dd>
+      <dt>Security</dt>
+      <dd>Kubernetes RBAC, OAuth2, Auth0, signed tokens, secrets management, encrypted customer keys, Terraform security review</dd>
       <dt>Testing</dt>
       <dd>JUnit, Testcontainers, pytest, integration test suites</dd>
     </dl>
